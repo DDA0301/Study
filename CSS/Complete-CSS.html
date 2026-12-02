@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS Toàn diện</title>
+  <link rel="stylesheet" href="complete.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Bỏ qua menu</a>
+
+  <header class="site-header">
+    <div class="brand"><span class="brand-mark">CSS</span><strong>Học CSS Toàn Diện</strong></div>
+    <nav aria-label="Điều hướng">
+      <a href="#selectors">Selectors</a>
+      <a href="#box">Box Model</a>
+      <a href="#layout">Layout</a>
+      <a href="#modern">Modern CSS</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <aside class="sidebar">
+      <h2>Mục lục</h2>
+      <ul>
+        <li><a href="#selectors">Selector & cascade</a></li>
+        <li><a href="#box">Box model</a></li>
+        <li><a href="#typography">Typography</a></li>
+        <li><a href="#colors">Colors & backgrounds</a></li>
+        <li><a href="#layout">Flexbox & Grid</a></li>
+        <li><a href="#position">Position & stacking</a></li>
+        <li><a href="#effects">Transforms & animation</a></li>
+        <li><a href="#modern">Modern CSS</a></li>
+      </ul>
+    </aside>
+
+    <div class="content">
+      <section id="selectors" class="card">
+        <h1>Selectors, cascade và inheritance</h1>
+        <p>Đoạn văn thường minh họa <em>inheritance</em>, <strong>specificity</strong> và <a href="#box">link trong text</a>.</p>
+        <p class="highlight">Class được dùng để nhóm style.</p>
+        <p id="special">ID có độ ưu tiên cao hơn class.</p>
+        <div class="selector-demo">
+          <p>Con trực tiếp đầu tiên</p><p data-level="2">Thuộc tính data-level</p><span>Span anh em</span><p>Con thứ ba</p>
+        </div>
+        <input type="text" placeholder="Input :focus">
+        <input type="checkbox" id="check"><label for="check">Checkbox :checked</label>
+      </section>
+
+      <section id="box" class="card">
+        <h2>Box model, sizing và overflow</h2>
+        <div class="box-demo">width • height • padding • border • margin • box-sizing</div>
+        <div class="overflow-demo">Nội dung dài với overflow sẽ xuất hiện thanh cuộn hoặc cắt nội dung tùy thuộc thuộc tính overflow.</div>
+      </section>
+
+      <section id="typography" class="card">
+        <h2>Typography</h2>
+        <p class="type-display">Typography bằng font-size, weight, line-height, letter-spacing, text-transform và text-shadow.</p>
+        <p class="clamp-text">Nội dung co giãn font-size theo clamp(), kết hợp text-wrap và hyphens.</p>
+      </section>
+
+      <section id="colors" class="card">
+        <h2>Colors, gradients, opacity và blend mode</h2>
+        <div class="swatches">
+          <div class="swatch hex">hex</div>
+          <div class="swatch rgb">rgb</div>
+          <div class="swatch hsl">hsl</div>
+          <div class="swatch gradient">gradient</div>
+        </div>
+      </section>
+
+      <section id="layout" class="card">
+        <h2>Flexbox</h2>
+        <div class="flex-demo">
+          <div>1</div><div>2</div><div>3</div><div>4</div>
+        </div>
+
+        <h2>Grid</h2>
+        <div class="grid-demo">
+          <article class="grid-a">A</article><article class="grid-b">B</article>
+          <article class="grid-c">C</article><article class="grid-d">D</article>
+        </div>
+
+        <h2>Container và columns</h2>
+        <div class="columns-demo">
+          Nội dung có thể chia thành nhiều cột bằng column-count. CSS còn hỗ trợ column-gap, column-rule và break-inside để kiểm soát layout trong văn bản dài hoặc card.
+        </div>
+      </section>
+
+      <section id="position" class="card">
+        <h2>Position, stacking và float</h2>
+        <div class="position-stage">
+          <div class="position-static">static</div>
+          <div class="position-relative">relative</div>
+          <div class="position-absolute">absolute</div>
+          <div class="position-sticky">sticky</div>
+        </div>
+        <div class="float-box">float</div>
+        <p>Text xung quanh float. Khi float kết thúc cần clear hoặc sử dụng clearfix/container.</p>
+        <div class="clear-box"></div>
+      </section>
+
+      <section id="effects" class="card">
+        <h2>Shadow, filter, transform và transition</h2>
+        <div class="effect-row">
+          <div class="effect-card transform-demo">Transform</div>
+          <div class="effect-card filter-demo">Filter</div>
+          <div class="effect-card transition-demo">Transition</div>
+          <div class="effect-card animation-demo">Animation</div>
+        </div>
+      </section>
+
+      <section id="modern" class="card">
+        <h2>Modern CSS: variables, clamp, :has, :is, :where, nesting-like grouping</h2>
+        <p class="adaptive-text">Text dùng biến và clamp.</p>
+        <div class="has-demo">
+          <label><input type="checkbox"> Có checkbox bên trong</label>
+          <p>Phần tử cha đổi style bằng :has().</p>
+        </div>
+        <article class="logical-demo">CSS logical properties: margin-inline, padding-block, border-inline.</article>
+        <div class="responsive-box">Resize viewport để xem media/container query.</div>
+      </section>
+
+      <section class="card form-demo">
+        <h2>Form controls</h2>
+        <label for="sample-name">Tên</label>
+        <input id="sample-name" type="text" placeholder="Nhập tên">
+        <label for="sample-select">Chọn</label>
+        <select id="sample-select"><option>HTML</option><option>CSS</option></select>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">CSS Core Sample • <a href="#main">Lên trên</a></footer>
+</body>
+</html>

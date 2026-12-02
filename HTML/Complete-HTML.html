@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <!-- Metadata điều khiển hiển thị, SEO, encoding và mobile viewport. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Trang học toàn diện HTML cơ bản và nâng cao">
+  <meta name="keywords" content="HTML, thẻ, thuộc tính, semantic">
+  <meta name="author" content="Học viên">
+  <meta name="robots" content="index, follow">
+  <meta http-equiv="refresh" content="300">
+  <meta name="theme-color" content="#2563eb">
+  <title>HTML Core - Thẻ và thuộc tính đầy đủ</title>
+  <base href="./">
+  <link rel="icon" href="data:,">
+  <style>
+    :root { color-scheme: light dark; }
+    body { max-width: 1100px; margin: auto; padding: 24px; font-family: system-ui, sans-serif; }
+    section, article, aside, main, nav, header, footer { border: 1px solid #64748b; padding: 16px; margin: 12px 0; }
+    table { border-collapse: collapse; } th, td { border: 1px solid #64748b; padding: 8px; }
+    code { background: #334155; color: #fff; padding: 2px 4px; }
+  </style>
+  <script>
+    // JavaScript nhỏ minh họa thuộc tính aria và tương tác của thẻ.
+    function demoAlert() { alert("Bạn vừa nhấn nút HTML!"); }
+  </script>
+</head>
+
+<body>
+  <!-- skip link hỗ trợ keyboard và người dùng hỗ trợ tiếp cận. -->
+  <a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a>
+
+  <header id="top" role="banner">
+    <h1 title="Tiêu đề cấp 1">Thẻ HTML từ cơ bản đến nâng cao</h1>
+    <p><strong>Strong</strong>, <em>emphasis</em>, <mark>highlight</mark>, <del>deleted</del>, <ins>inserted</ins>.</p>
+  </header>
+
+  <nav aria-label="Menu chính">
+    <a href="#text">Văn bản</a> |
+    <a href="#media">Media</a> |
+    <a href="#forms">Form</a> |
+    <a href="#tables">Bảng</a> |
+    <a href="#advanced">Nâng cao</a>
+  </nav>
+
+  <main id="main-content">
+    <section id="text">
+      <h2>1. Thẻ văn bản và semantic</h2>
+      <article>
+        <h3>Heading h1 đến h6</h3>
+        <h1>Heading 1</h1><h2>Heading 2</h2><h3>Heading 3</h3>
+        <h4>Heading 4</h4><h5>Heading 5</h5><h6>Heading 6</h6>
+
+        <p>Đây là <b>bold</b>, <i>italic</i>, <u>underline</u>, <small>small</small>, <s>strikethrough</s>.</p>
+        <p>Chỉ số: H<sub>2</sub>O và x<sup>2</sup>. Viết code: <code>const value = 10;</code>.</p>
+        <p><abbr title="HyperText Markup Language">HTML</abbr>, <dfn>định nghĩa</dfn>, <q cite="https://example.com">trích dẫn ngắn</q>.</p>
+        <blockquote cite="https://example.com">Đây là blockquote dùng cho trích dẫn dài.</blockquote>
+        <address>Viết tại Hà Nội • email: <a href="mailto:hello@example.com">hello@example.com</a></address>
+        <time datetime="2026-12-02T16:00">2 tháng 12 năm 2026</time>
+        <br>
+        <hr>
+        <pre><code>pre giữ nguyên dấu
+  cách và xuống dòng</code></pre>
+      </article>
+
+      <aside aria-label="Ghi chú phụ"><p>aside dùng cho nội dung liên quan bổ sung.</p></aside>
+
+      <h3>Danh sách</h3>
+      <ul><li>Unordered item</li><li>Unordered item 2<ul><li>Dạng lồng nhau</li></ul></li></ul>
+      <ol type="A" start="2" reversed><li>Ordered A</li><li>Ordered B</li></ol>
+      <dl><dt>HTML</dt><dd>Ngôn ngữ đánh dấu tài liệu.</dd><dt>CSS</dt><dd>Ngôn ngữ trang trí.</dd></dl>
+      <details open><summary>Thẻ details mở được</summary><p>Nội dung ẩn/hiện không cần JavaScript.</p></details>
+      <dialog id="demo-dialog" open><p>Dialog demo bằng thuộc tính open.</p></dialog>
+    </section>
+
+    <section id="media">
+      <h2>2. Media và đường dẫn</h2>
+      <figure>
+        <svg width="220" height="100" role="img" aria-label="Hình chữ nhật SVG">
+          <rect width="220" height="100" rx="12" fill="#2563eb"></rect>
+          <text x="110" y="55" text-anchor="middle" fill="white">SVG trong HTML</text>
+        </svg>
+        <figcaption>figure đi cùng figcaption.</figcaption>
+      </figure>
+
+      <picture>
+        <source media="(min-width: 800px)" srcset="https://via.placeholder.com/800x200">
+        <img src="https://via.placeholder.com/400x200" alt="Ảnh minh họa" width="400" height="200" loading="lazy">
+      </picture>
+
+      <p><audio controls preload="metadata"><source src="demo.mp3" type="audio/mpeg">Trình duyệt không hỗ trợ audio.</audio></p>
+      <p><video controls width="400" muted preload="metadata"><source src="demo.mp4" type="video/mp4">Trình duyệt không hỗ trợ video.</video></p>
+
+      <object data="demo.pdf" type="application/pdf" width="300" height="180"><p>PDF không tải được.</p></object>
+      <embed src="demo.pdf" type="application/pdf" width="300" height="180">
+      <iframe src="about:blank" title="Iframe mẫu" width="300" height="180"></iframe>
+      <map name="imagemap"><area shape="rect" coords="0,0,100,100" href="#text" alt="Khu vực text"></map>
+      <canvas id="canvas-demo" width="300" height="100">Canvas fallback text</canvas>
+    </section>
+
+    <section id="tables">
+      <h2>3. Bảng dữ liệu</h2>
+      <table>
+        <caption>Bảng điểm sinh viên</caption>
+        <colgroup><col span="1"><col span="2"></colgroup>
+        <thead><tr><th scope="col">Tên</th><th scope="col">Toán</th><th scope="col">Java</th></tr></thead>
+        <tbody><tr><th scope="row">An</th><td>9</td><td rowspan="2">10</td></tr><tr><th scope="row">Bình</th><td colspan="1">8</td></tr></tbody>
+        <tfoot><tr><td>Trung bình</td><td>8.5</td><td>10</td></tr></tfoot>
+      </table>
+    </section>
+
+    <section id="forms">
+      <h2>4. Form và input</h2>
+      <form action="/submit" method="post" autocomplete="on" enctype="application/x-www-form-urlencoded">
+        <fieldset>
+          <legend>Thông tin cá nhân</legend>
+          <label for="name">Tên:</label>
+          <input id="name" name="name" type="text" value="" placeholder="Nhập tên" required minlength="2" maxlength="50"><br>
+
+          <label for="email">Email:</label>
+          <input id="email" name="email" type="email" placeholder="name@example.com"><br>
+
+          <label for="password">Password:</label>
+          <input id="password" name="password" type="password" minlength="6"><br>
+
+          <label for="age">Tuổi:</label>
+          <input id="age" name="age" type="number" min="1" max="120" step="1"><br>
+
+          <label for="birthday">Ngày sinh:</label>
+          <input id="birthday" name="birthday" type="date"><br>
+
+          <label for="time">Giờ:</label>
+          <input id="time" name="time" type="time"><br>
+
+          <label for="month">Tháng:</label>
+          <input id="month" name="month" type="month"><br>
+
+          <label for="week">Tuần:</label>
+          <input id="week" name="week" type="week"><br>
+
+          <label for="datetime">Ngày giờ:</label>
+          <input id="datetime" name="datetime" type="datetime-local"><br>
+
+          <label for="color">Màu:</label>
+          <input id="color" name="color" type="color" value="#2563eb"><br>
+
+          <label for="range">Mức độ:</label>
+          <input id="range" name="range" type="range" min="0" max="100" value="50"><br>
+
+          <label for="file">Tệp:</label>
+          <input id="file" name="file" type="file" accept="image/*" multiple><br>
+
+          <input id="hidden" name="token" type="hidden" value="abc">
+
+          <label><input type="radio" name="gender" value="male"> Nam</label>
+          <label><input type="radio" name="gender" value="female"> Nữ</label>
+          <label><input type="checkbox" name="agree" value="yes" checked> Đồng ý</label>
+        </fieldset>
+
+        <label for="course">Khóa học:</label>
+        <select id="course" name="course">
+          <optgroup label="Frontend"><option value="html" selected>HTML</option><option value="css">CSS</option></optgroup>
+          <optgroup label="Backend"><option value="java">Java</option></optgroup>
+        </select>
+
+        <label for="browser">Trình duyệt:</label>
+        <input id="browser" name="browser" list="browsers">
+        <datalist id="browsers"><option value="Chrome"><option value="Firefox"><option value="Edge"></datalist>
+
+        <label for="message">Ghi chú:</label>
+        <textarea id="message" name="message" rows="4" cols="40" placeholder="Nội dung..."></textarea>
+
+        <progress value="70" max="100">70%</progress>
+        <meter value="8" min="0" low="3" high="9" optimum="10" max="10">8/10</meter>
+
+        <button type="submit">Gửi</button>
+        <button type="reset">Đặt lại</button>
+        <button type="button" onclick="demoAlert()">Alert</button>
+      </form>
+
+      <form oninput="result.value=parseInt(a.value)+parseInt(b.value)">
+        <input id="a" type="number" value="3"> +
+        <input id="b" type="number" value="4"> =
+        <output name="result" for="a b">7</output>
+      </form>
+    </section>
+
+    <section id="advanced">
+      <h2>5. Thẻ nâng cao và thuộc tính toàn cục</h2>
+      <p id="global-id" class="highlight" title="Tooltip" lang="vi" dir="ltr" tabindex="0" data-user-id="123" contenteditable="true" spellcheck="true">
+        Thẻ này minh họa id, class, title, lang, dir, tabindex, data-* và contenteditable.
+      </p>
+
+      <p>Cấm kéo: <span draggable="false">không kéo được</span>. Có thể ẩn: <span hidden>hidden text</span>.</p>
+      <button popovertarget="mypopover" popovertargetaction="toggle">Mở Popover</button>
+      <div id="mypopover" popover>Đây là popover HTML hiện đại.</div>
+
+      <template id="template-demo"><article>Bản mẫu template không hiển thị khi trang tải.</article></template>
+
+      <noscript>Thông báo khi JavaScript bị tắt.</noscript>
+
+      <h3>Ruby, BDO và biến dữ liệu</h3>
+      <ruby>漢 <rp>(</rp><rt>Han</rt><rp>)</rp></ruby>
+      <bdo dir="rtl">Chữ đảo chiều</bdo>
+      <var>x</var>, <samp>output text</samp>, <kbd>Ctrl+C</kbd>
+
+      <search><form role="search"><label for="q">Tìm kiếm:</label><input id="q" name="q" type="search"></form></search>
+    </section>
+  </main>
+
+  <footer role="contentinfo"><p>&copy; 2026 <a href="#top">Lên đầu trang</a></p></footer>
+
+  <script>
+    const canvas = document.querySelector("#canvas-demo");
+    const context = canvas.getContext("2d");
+    context.fillStyle = "#2563eb";
+    context.fillRect(10, 10, 280, 80);
+  </script>
+</body>
+</html>

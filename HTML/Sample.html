@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <!-- 1. METADATA & HE THONG -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Trang tổng hợp toàn bộ thẻ HTML5 và thuộc tính">
+  <meta name="author" content="HTML Learner">
+  <meta property="og:title" content="Demo Tất Cả Thẻ HTML5">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  
+  <title>Trang Demo Tổng Hợp Toàn Bộ Thẻ HTML5 & Thuộc Tính</title>
+  
+  <!-- Base URL cho các liên kết tương đối -->
+  <base href="https://example.com/" target="_blank">
+  
+  <!-- Lien ket tep ben ngoai -->
+  <link rel="stylesheet" href="style.css" type="text/css" media="all" crossorigin="anonymous">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  
+  <!-- CSS noi tuyen dinh dang giao dien minh hoa -->
+  <style type="text/css" media="all">
+    body { font-family: Arial, sans-serif; line-height: 1.6; margin: 20px; background-color: #f4f4f9; color: #333; }
+    header, nav, main, section, article, aside, footer { border: 1px solid #ccc; padding: 15px; margin-bottom: 15px; background: #fff; border-radius: 5px; }
+    header { background: #eef2f5; }
+    nav ul { list-style: none; padding: 0; display: flex; gap: 15px; }
+    table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    th { background-color: #f2f2f2; }
+    fieldset { border: 1px solid #007bff; border-radius: 5px; padding: 15px; margin-bottom: 15px; }
+    legend { font-weight: bold; color: #007bff; }
+    .global-demo { background: #e3f2fd; padding: 10px; border-left: 4px solid #2196f3; margin-bottom: 15px; }
+  </style>
+</head>
+
+<body onload="console.log('Trang đã tải xong!')" onunload="console.log('Trang đã đóng!')">
+
+  <!-- PHAN DEMO THUOC TINH TOAN CUC (GLOBAL ATTRIBUTES) -->
+  <div class="global-demo" id="demo-global" style="font-size: 14px;" title="Tooltip minh họa Global Attributes" data-user-id="12345" tabindex="0">
+    <strong>Demo Thuộc tính toàn cục (Global Attributes):</strong>
+    <span contenteditable="true" style="background: #fff; padding: 2px 5px; border: 1px dashed #999;">(Nhấp vào đây để sửa chữ trực tiếp - contenteditable)</span> |
+    <span draggable="true" ondragstart="alert('Đang kéo!')">(Kéo tôi - draggable)</span> |
+    <span dir="rtl">Văn bản từ phải sang trái (dir="rtl")</span> |
+    <span hidden>Thẻ này bị ẩn bởi thuộc tính hidden</span>
+  </div>
+
+  <!-- 2. PHAN DOAN & KHUNG BO CUC (LAYOUT & SEMANTICS) -->
+  <header>
+    <h1>Tiêu đề Cấp 1 (Header Trang Web)</h1>
+    <h2>Tiêu đề Cấp 2</h2>
+    <h3>Tiêu đề Cấp 3</h3>
+    <h4>Tiêu đề Cấp 4</h4>
+    <h5>Tiêu đề Cấp 5</h5>
+    <h6>Tiêu đề Cấp 6</h6>
+    
+    <nav>
+      <ul>
+        <li><a href="#section-text" target="_self">Văn bản</a></li>
+        <li><a href="#section-media" target="_self">Media</a></li>
+        <li><a href="#section-table" target="_self">Bảng</a></li>
+        <li><a href="#section-form" target="_self">Biểu mẫu</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="section-text">
+      <h2>1. Văn bản & Ngữ nghĩa (Text & Semantics)</h2>
+      
+      <article>
+        <h3>Bài viết mẫu trong thẻ &lt;article&gt;</h3>
+        <p>Đây là một đoạn văn bản (<code>&lt;p&gt;</code>). Trong đây có: 
+          <strong>Văn bản quan trọng (strong)</strong>, 
+          <em>Văn bản nhấn giọng (em)</em>, 
+          <b>In đậm trang trí (b)</b>, 
+          <i>In nghiêng trang trí (i)</i>, 
+          <u>Gạch chân (u)</u>, và 
+          <mark>Đánh dấu tô sáng (mark)</mark>.
+        </p>
+        
+        <p>
+          Ví dụ về chữ viết tắt: <abbr title="HyperText Markup Language">HTML</abbr>.<br>
+          Ví dụ về công thức hóa học và toán học: H<sub>2</sub>O và X<sup>2</sup> + Y<sup>2</sup>.
+        </p>
+
+        <hr>
+
+        <p>Trích dẫn ngắn nội dòng: <q cite="https://example.com/quote">Đây là trích dẫn ngắn.</q></p>
+        
+        <blockquote cite="https://example.com/long-quote">
+          "Đây là một khối trích dẫn dài (&lt;blockquote&gt;). Nó được thụt lề tự động để phân biệt với nội dung xung quanh."
+        </blockquote>
+
+        <p>Thẻ máy tính:</p>
+        <pre><code>// Mã lập trình trong pre và code
+function xinChao() {
+  console.log("Hello World!");
+}</code></pre>
+        <p>Bấm phím <kbd>Ctrl</kbd> + <kbd>C</kbd> để sao chép. Kết quả đầu ra của chương trình: <samp>Success 200 OK</samp>.</p>
+      </article>
+
+      <!-- Danh sách (Lists) -->
+      <article>
+        <h3>Danh sách (Lists)</h3>
+        
+        <h4>Danh sách không thứ tự (&lt;ul&gt;):</h4>
+        <ul>
+          <li>Mục 1</li>
+          <li>Mục 2</li>
+        </ul>
+
+        <h4>Danh sách có thứ tự (&lt;ol&gt;):</h4>
+        <ol type="A" start="1" reversed>
+          <li value="3">Mục C (Sử dụng type, start, reversed, value)</li>
+          <li>Mục B</li>
+          <li>Mục A</li>
+        </ol>
+
+        <h4>Danh sách định nghĩa (&lt;dl&gt;):</h4>
+        <dl>
+          <dt>HTML</dt>
+          <dd>Ngôn ngữ đánh dấu siêu văn bản.</dd>
+          <dt>CSS</dt>
+          <dd>Ngôn ngữ định dạng trang web.</dd>
+        </dl>
+      </article>
+    </section>
+
+    <!-- 3. NOI DUNG NHUNG & DA PHUONG TIEN (MEDIA) -->
+    <section id="section-media">
+      <h2>2. Nội dung Nhúng & Đa phương tiện</h2>
+      
+      <!-- Picture & Img -->
+      <div>
+        <h4>Hình ảnh Responsive (&lt;picture&gt;, &lt;source&gt;, &lt;img&gt;):</h4>
+        <picture>
+          <source media="(min-width: 800px)" srcset="https://via.placeholder.com/600x200?text=Large+Image">
+          <source media="(min-width: 450px)" srcset="https://via.placeholder.com/400x150?text=Medium+Image">
+          <img src="https://via.placeholder.com/300x100?text=Small+Image" alt="Hình ảnh minh họa" width="300" height="100" loading="lazy">
+        </picture>
+      </div>
+
+      <!-- Audio -->
+      <div>
+        <h4>Âm thanh (&lt;audio&gt;):</h4>
+        <audio controls autoplay muted loop preload="metadata">
+          <source src="sample.mp3" type="audio/mpeg">
+          <source src="sample.ogg" type="audio/ogg">
+          Trình duyệt của bạn không hỗ trợ thẻ audio.
+        </audio>
+      </div>
+
+      <!-- Video -->
+      <div>
+        <h4>Video (&lt;video&gt; &amp; &lt;track&gt;):</h4>
+        <video controls width="320" height="240" poster="https://via.placeholder.com/320x240?text=Video+Poster" muted playsinline>
+          <source src="movie.mp4" type="video/mp4">
+          <track src="subtitles_vi.vtt" kind="subtitles" srclang="vi" label="Tiếng Việt" default>
+          Trình duyệt của bạn không hỗ trợ thẻ video.
+        </video>
+      </div>
+
+      <!-- Iframe, Canvas, SVG -->
+      <div>
+        <h4>Iframe:</h4>
+        <iframe src="https://example.com" width="300" height="150" name="myIframe" title="Demo Iframe" loading="lazy" sandbox="allow-scripts"></iframe>
+
+        <h4>Canvas (Vẽ 2D/3D):</h4>
+        <canvas id="myCanvas" width="150" height="70" style="border:1px solid #000;"></canvas>
+
+        <h4>SVG (Đồ họa Vector):</h4>
+        <svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="40" stroke="green" stroke-width="4" fill="yellow" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- 4. BANG BIEU (TABLES) -->
+    <section id="section-table">
+      <h2>3. Bảng biểu (Tables)</h2>
+      
+      <table>
+        <caption>Bảng Thống Kê Nhân Sự Mẫu</caption>
+        <colgroup>
+          <col span="1" style="background-color: #f9f9f9;">
+          <col span="2" style="background-color: #ffffff;">
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Họ và Tên</th>
+            <th scope="col">Chức vụ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>001</td>
+            <td>Nguyễn Văn A</td>
+            <td>Lập trình viên</td>
+          </tr>
+          <tr>
+            <td>002</td>
+            <td>Trần Thị B</td>
+            <td rowspan="1">Thiết kế UI/UX</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="2">Tổng số nhân sự</td>
+            <td>2 người</td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <!-- 5. BIEU MAU & NHAP LIEU (FORMS) -->
+    <section id="section-form">
+      <h2>4. Biểu mẫu & Nhập liệu (Forms & Inputs)</h2>
+      
+      <form action="/submit-data" method="POST" enctype="multipart/form-data" autocomplete="on" novalidate target="_self">
+        
+        <fieldset>
+          <legend>Thông tin cá nhân (&lt;fieldset&gt; &amp; &lt;legend&gt;)</legend>
+          
+          <p>
+            <label for="txt-name">Họ tên (&lt;label&gt;):</label><br>
+            <input type="text" id="txt-name" name="fullname" placeholder="Nhập họ tên..." required autofocus maxlength="50" minlength="2">
+          </p>
+
+          <p>
+            <label for="txt-email">Email:</label><br>
+            <input type="email" id="txt-email" name="email" placeholder="example@gmail.com" multiple>
+          </p>
+
+          <p>
+            <label for="txt-pass">Mật khẩu:</label><br>
+            <input type="password" id="txt-pass" name="password" readonly value="Secret123">
+          </p>
+
+          <p>
+            <label for="num-age">Tuổi (Number):</label><br>
+            <input type="number" id="num-age" name="age" min="18" max="100" step="1" value="20">
+          </p>
+
+          <p>
+            <label for="range-score">Đánh giá (Range):</label><br>
+            <input type="range" id="range-score" name="score" min="0" max="10">
+          </p>
+
+          <p>
+            <label for="date-birth">Ngày sinh (Date):</label><br>
+            <input type="date" id="date-birth" name="dob">
+          </p>
+
+          <p>
+            <label for="color-fav">Màu yêu thích (Color):</label><br>
+            <input type="color" id="color-fav" name="favcolor" value="#007bff">
+          </p>
+
+          <p>
+            <label for="file-avatar">Tải ảnh đại diện (File):</label><br>
+            <input type="file" id="file-avatar" name="avatar" accept="image/*" multiple>
+          </p>
+
+          <p>
+            Trạng thái (Checkbox &amp; Radio):<br>
+            <input type="checkbox" id="chk-agree" name="agree" checked>
+            <label for="chk-agree">Tôi đồng ý điều khoản</label><br>
+            
+            <input type="radio" id="rad-male" name="gender" value="male">
+            <label for="rad-male">Nam</label>
+            <input type="radio" id="rad-female" name="gender" value="female">
+            <label for="rad-female">Nữ</label>
+          </p>
+
+          <!-- Input Datalist Suggestion -->
+          <p>
+            <label for="browser-choice">Trình duyệt yêu thích (&lt;datalist&gt;):</label><br>
+            <input list="browsers" id="browser-choice" name="browser" placeholder="Chọn hoặc nhập...">
+            <datalist id="browsers">
+              <option value="Chrome">
+              <option value="Firefox">
+              <option value="Edge">
+              <option value="Safari">
+            </datalist>
+          </p>
+
+          <!-- Input Hidden -->
+          <input type="hidden" name="user_token" value="abc123xyz">
+        </fieldset>
+
+        <fieldset>
+          <legend>Lựa chọn & Văn bản dài</legend>
+          
+          <p>
+            <label for="select-city">Thành phố (&lt;select&gt;, &lt;optgroup&gt;, &lt;option&gt;):</label><br>
+            <select id="select-city" name="city" required>
+              <option value="" disabled selected>-- Chọn thành phố --</option>
+              <optgroup label="Miền Bắc">
+                <option value="HN">Hà Nội</option>
+                <option value="HP">Hải Phòng</option>
+              </optgroup>
+              <optgroup label="Miền Nam">
+                <option value="HCM">TP. Hồ Chí Minh</option>
+                <option value="CT">Cần Thơ</option>
+              </optgroup>
+            </select>
+          </p>
+
+          <p>
+            <label for="txt-bio">Tiểu sử (&lt;textarea&gt;):</label><br>
+            <textarea id="txt-bio" name="bio" rows="4" cols="40" placeholder="Viết giới thiệu..." wrap="soft"></textarea>
+          </p>
+        </fieldset>
+
+        <!-- Buttons -->
+        <p>
+          <button type="submit" name="btn_submit" value="send">Gửi dữ liệu (&lt;button type="submit"&gt;)</button>
+          <button type="reset">Làm lại (&lt;button type="reset"&gt;)</button>
+          <button type="button" onclick="alert('Nút bấm kích hoạt!')">Nút bấm thường</button>
+        </p>
+        
+        <!-- Output -->
+        <p>
+          Kết quả tính toán mẫu (&lt;output&gt;):
+          <output name="result" for="range-score">5</output>
+        </p>
+      </form>
+    </section>
+
+    <!-- 6. SCRIPT & TUONG TAC (INTERACTIVE ELEMENTS) -->
+    <section>
+      <h2>5. Tương tác &amp; Thành phần khác</h2>
+      
+      <!-- Details & Summary -->
+      <details open>
+        <summary>Nhấp vào đây để đóng/mở nội dung (&lt;details&gt; &amp; &lt;summary&gt;)</summary>
+        <p>Nội dung ẩn này được hiển thị mặc định vì có thuộc tính <code>open</code>.</p>
+      </details>
+
+      <!-- Dialog Modal -->
+      <p>
+        <button onclick="document.getElementById('myDialog').showModal()">Mở Dialog Modal (&lt;dialog&gt;)</button>
+      </p>
+      <dialog id="myDialog">
+        <h3>Hộp thoại Popup Native</h3>
+        <p>Đây là nội dung hiển thị trong thẻ &lt;dialog&gt;.</p>
+        <button onclick="document.getElementById('myDialog').close()">Đóng Dialog</button>
+      </dialog>
+
+      <!-- Template & Slot -->
+      <template id="my-template">
+        <div class="template-item">
+          <h4>Nội dung ẩn từ &lt;template&gt;</h4>
+          <slot name="slot-text">Điểm giữ chỗ &lt;slot&gt; trong Web Components.</slot>
+        </div>
+      </template>
+
+      <!-- Noscript -->
+      <noscript>
+        <p style="color: red;">Cảnh báo: Trình duyệt của bạn đang tắt JavaScript!</p>
+      </noscript>
+    </section>
+
+    <!-- Sidebar / Content phu -->
+    <aside>
+      <h3>Thanh bên (&lt;aside&gt;)</h3>
+      <p>Đây là khu vực chứa nội dung phụ, quảng cáo hoặc liên kết liên quan.</p>
+    </aside>
+  </main>
+
+  <!-- FOOTER & ADDRESS -->
+  <footer>
+    <p>&copy; 2026 Trang Demo HTML5 Hoàn Chỉnh. Tất cả quyền được bảo lưu.</p>
+    <address>
+      Tác giả: Lập trình viên HTML<br>
+      Liên hệ: <a href="mailto:contact@example.com">contact@example.com</a><br>
+      Địa chỉ: Hà Nội, Việt Nam.
+    </address>
+  </footer>
+
+  <!-- 7. SCRIPTING -->
+  <script type="text/javascript" src="app.js" async defer crossorigin="anonymous" integrity=""></script>
+  <script>
+    // Ve hinh tren Canvas
+    var canvas = document.getElementById("myCanvas");
+    if (canvas) {
+      var ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#007bff";
+      ctx.fillRect(10, 10, 130, 50);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "12px Arial";
+      ctx.fillText("Canvas 2D Text", 20, 40);
+    }
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

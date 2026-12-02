@@ -1,0 +1,22 @@
+{
+  "name": "nodejs-core-practice",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Project thực hành kiến trúc và backend Node.js",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "architecture": "node src/demos/architecture.js",
+    "event-loop": "node src/demos/event-loop.js",
+    "streams": "node src/demos/streams.js",
+    "modules": "node src/demos/modules.js",
+    "process": "node src/demos/processes.js",
+    "security": "node src/demos/security.js",
+    "check": "node --check src/index.js && node scripts/check-all.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
